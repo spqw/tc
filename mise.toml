@@ -1,0 +1,26 @@
+[tools]
+node = "22"
+
+[tasks.build]
+run = "pnpm build"
+description = "Bundle tc into dist/"
+
+[tasks.dev]
+run = "pnpm tsx src/tc.ts"
+description = "Run tc in dev mode (pass args after --)"
+
+[tasks.publish]
+run = "npm publish --access public"
+description = "Build and publish to npm"
+depends = ["build"]
+
+[tasks.publish-mise]
+run = """
+version=$(node -p "require('./package.json').version")
+git tag -a "v${version}" -m "v${version}"
+git push origin "v${version}"
+gh release create "v${version}" dist/tc.js --title "v${version}" --notes "tc v${version}"
+echo "Published v${version} — install with: mise plugin add tc https://github.com/spqw/asdf-tc.git && mise use -g tc@${version}"
+"""
+description = "Tag, push, and create GitHub release for mise/asdf install"
+depends = ["build"]

@@ -1,0 +1,24 @@
+{
+  "name": "tinycode-cli",
+  "version": "0.1.0",
+  "description": "Dead simple file rewriter — pick a CLI tool, describe the change, replace the file",
+  "bin": {
+    "tc": "./dist/tc.js"
+  },
+  "scripts": {
+    "dev": "pnpm tsx src/tc.ts",
+    "build": "mkdir -p dist && esbuild src/tc.ts --bundle --platform=node --format=cjs --banner:js='#!/usr/bin/env node' --outfile=dist/tc.js && chmod +x dist/tc.js",
+    "prepublishOnly": "pnpm build"
+  },
+  "files": ["dist"],
+  "keywords": ["cli", "rewrite", "ai", "vscode", "tinycode"],
+  "license": "MIT",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.0"
+  }
+}
